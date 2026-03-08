@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo - Book Flights & Hotels</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">
+                    <i class="fas fa-plane"></i>
+                    <span>TravelGo</span>
+                </a>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="/" class="active">Home</a></li>
+                    <li><a href="/pages/flights.html">Flights</a></li>
+                    <li><a href="/pages/hotels.html">Hotels</a></li>
+                    <li><a href="/pages/packages.html">Packages</a></li>
+                </ul>
+                
+                <div class="nav-buttons" id="authButtons">
+                    <a href="/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/pages/signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <div class="nav-profile" id="profileMenu" style="display: none;">
+                    <div class="profile-dropdown">
+                        <button class="profile-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="/pages/my-bookings.html"><i class="fas fa-ticket"></i> My Bookings</a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Explore the World with TravelGo</h1>
+                <p>Book flights, hotels, and holiday packages at best prices</p>
+                
+                <!-- Search Tabs -->
+                <div class="search-tabs">
+                    <button class="tab-btn active" data-tab="flights">
+                        <i class="fas fa-plane"></i> Flights
+                    </button>
+                    <button class="tab-btn" data-tab="hotels">
+                        <i class="fas fa-hotel"></i> Hotels
+                    </button>
+                    <button class="tab-btn" data-tab="packages">
+                        <i class="fas fa-umbrella-beach"></i> Packages
+                    </button>
+                </div>
+                
+                <!-- Search Forms -->
+                <div id="flightsSearch" class="search-form active">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-plane-departure"></i> From</label>
+                            <input type="text" id="fromCity" placeholder="Delhi (DEL)" value="Delhi">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-plane-arrival"></i> To</label>
+                            <input type="text" id="toCity" placeholder="Mumbai (BOM)" value="Mumbai">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> Departure</label>
+                            <input type="date" id="departDate">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Passengers</label>
+                            <select id="passengers">
+                                <option>1 Passenger</option>
+                                <option>2 Passengers</option>
+                                <option>3 Passengers</option>
+                                <option>4+ Passengers</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-large" onclick="searchFlights()">
+                        <i class="fas fa-search"></i> Search Flights
+                    </button>
+                </div>
+                
+                <div id="hotelsSearch" class="search-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-map-marker-alt"></i> Destination</label>
+                            <input type="text" placeholder="Enter city or hotel">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> Check-in</label>
+                            <input type="date">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calendar"></i> Check-out</label>
+                            <input type="date">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> Guests</label>
+                            <select>
+                                <option>1 Guest, 1 Room</option>
+                                <option>2 Guests, 1 Room</option>
+                                <option>3 Guests, 1 Room</option>
+                                <option>4 Guests, 2 Rooms</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-large">
+                        <i class="fas fa-search"></i> Search Hotels
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section class="destinations">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Destinations</h2>
+                <p>Most booked destinations this month</p>
+            </div>
+            
+            <div class="destination-grid" id="popularDestinations">
+                <!-- JS will populate this -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> TravelGo</h3>
+                    <p>Your trusted travel partner for flights, hotels, and holiday packages.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/pages/flights.html">Flights</a></li>
+                        <li><a href="/pages/hotels.html">Hotels</a></li>
+                        <li><a href="/pages/packages.html">Packages</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK (Required) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore-compat.js"></script>
+
+    <!-- Scripts -->
+    <script src="/js/utils.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

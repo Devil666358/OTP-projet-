@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - TravelGo</title>
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .profile-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            padding: 40px 0;
+        }
+        
+        .profile-sidebar {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 3rem;
+            color: var(--primary-color);
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+        }
+        
+        .profile-name {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+        
+        .profile-email {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px 0;
+            border-top: 1px solid var(--light-gray);
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+        
+        .profile-menu {
+            list-style: none;
+            text-align: left;
+        }
+        
+        .profile-menu li {
+            margin-bottom: 8px;
+        }
+        
+        .profile-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .profile-menu a:hover,
+        .profile-menu a.active {
+            background: var(--light-gray);
+            color: var(--primary-color);
+        }
+        
+        .profile-menu i {
+            width: 20px;
+            color: var(--gray);
+        }
+        
+        .profile-content {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .profile-section {
+            display: none;
+        }
+        
+        .profile-section.active {
+            display: block;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        
+        .preferences-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        
+        .preference-card {
+            padding: 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .preference-card:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .preference-card.selected {
+            background: rgba(37, 99, 235, 0.1);
+            border-color: var(--primary-color);
+        }
+        
+        .preference-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+        
+        .saved-card-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .card-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .card-icon {
+            font-size: 2rem;
+        }
+        
+        .card-details p {
+            margin: 0;
+        }
+        
+        .card-expiry {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">
+                    <i class="fas fa-plane"></i>
+                    <span>TravelGo</span>
+                </a>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="/pages/home.html">Home</a></li>
+                    <li><a href="/pages/flights.html">Flights</a></li>
+                    <li><a href="/pages/hotels.html">Hotels</a></li>
+                    <li><a href="/pages/packages.html">Packages</a></li>
+                </ul>
+                
+                <div class="nav-buttons" id="authButtons">
+                    <a href="/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/pages/login.html?signup=true" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <div class="nav-profile" id="profileMenu" style="display: none;">
+                    <div class="profile-dropdown">
+                        <button class="profile-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="/pages/profile.html" class="active"><i class="fas fa-user"></i> Profile</a>
+                            <a href="/pages/my-bookings.html"><i class="fas fa-ticket"></i> My Bookings</a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="profile-container">
+            <!-- Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h2 class="profile-name" id="profileName">Rahul Sharma</h2>
+                <p class="profile-email" id="profileEmail">rahul@example.com</p>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalTrips">12</div>
+                        <div class="stat-label">Trips</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="rewardPoints">2,450</div>
+                        <div class="stat-label">Points</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="memberSince">2024</div>
+                        <div class="stat-label">Member</div>
+                    </div>
+                </div>
+                
+                <ul class="profile-menu">
+                    <li><a href="#" class="active" data-section="personal"><i class="fas fa-user"></i> Personal Information</a></li>
+                    <li><a href="#" data-section="preferences"><i class="fas fa-cog"></i> Travel Preferences</a></li>
+                    <li><a href="#" data-section="payments"><i class="fas fa-credit-card"></i> Payment Methods</a></li>
+                    <li><a href="#" data-section="security"><i class="fas fa-shield-alt"></i> Security</a></li>
+                    <li><a href="#" data-section="notifications"><i class="fas fa-bell"></i> Notifications</a></li>
+                </ul>
+            </div>
+            
+            <!-- Content -->
+            <div class="profile-content">
+                <!-- Personal Information -->
+                <div id="personal" class="profile-section active">
+                    <div class="section-header">
+                        <h2>Personal Information</h2>
+                        <button class="btn btn-primary" onclick="editProfile()">Edit Profile</button>
+                    </div>
+                    
+                    <form id="profileForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="fullName" value="Rahul Sharma" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="email" value="rahul@example.com" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="phone" value="9876543210" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>Date of Birth</label>
+                                <input type="date" id="dob" value="1990-01-01" disabled>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Address</label>
+                                <input type="text" id="address" value="123, MG Road, Bangalore" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>City</label>
+                                <input type="text" id="city" value="Bangalore" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>PIN Code</label>
+                                <input type="text" id="pincode" value="560001" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>State</label>
+                                <input type="text" id="state" value="Karnataka" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label>Country</label>
+                                <input type="text" id="country" value="India" disabled>
+                            </div>
+                        </div>
+                        
+                        <div style="display: none; margin-top: 20px;" id="profileActions">
+                            <button type="submit" class="btn btn-primary">Save Changes</button>
+                            <button type="button" class="btn btn-outline" onclick="cancelEdit()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Travel Preferences -->
+                <div id="preferences" class="profile-section">
+                    <div class="section-header">
+                        <h2>Travel Preferences</h2>
+                        <button class="btn btn-primary" onclick="savePreferences()">Save Preferences</button>
+                    </div>
+                    
+                    <h3 style="margin-bottom: 16px;">Preferred Cabin Class</h3>
+                    <div class="preferences-grid" style="margin-bottom: 32px;">
+                        <div class="preference-card selected" onclick="selectPreference(this, 'class')">
+                            <div class="preference-icon">
+                                <i class="fas fa-chair"></i>
+                            </div>
+                            <h4>Economy</h4>
+                            <p style="color: var(--gray);">Best value for money</p>
+                        </div>
+                        <div class="preference-card" onclick="selectPreference(this, 'class')">
+                            <div class="preference-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h4>Business</h4>
+                            <p style="color: var(--gray);">Extra comfort</p>
+                        </div>
+                        <div class="preference-card" onclick="selectPreference(this, 'class')">
+                            <div class="preference-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <h4>First Class</h4>
+                            <p style="color: var(--gray);">Luxury experience</p>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-bottom: 16px;">Meal Preferences</h3>
+                    <div class="preferences-grid" style="margin-bottom: 32px;">
+                        <div class="preference-card selected" onclick="selectPreference(this, 'meal')">
+                            <div class="preference-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h4>Regular Meal</h4>
+                        </div>
+                        <div class="preference-card" onclick="selectPreference(this, 'meal')">
+                            <div class="preference-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h4>Vegetarian</h4>
+                        </div>
+                        <div class="preference-card" onclick="selectPreference(this, 'meal')">
+                            <div class="preference-icon">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <h4>Jain Meal</h4>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-bottom: 16px;">Seat Preference</h3>
+                    <div class="preferences-grid">
+                        <div class="preference-card selected" onclick="selectPreference(this, 'seat')">
+                            <div class="preference-icon">
+                                <i class="fas fa-window-maximize"></i>
+                            </div>
+                            <h4>Window</h4>
+                        </div>
+                        <div class="preference-card" onclick="selectPreference(this, 'seat')">
+                            <div class="preference-icon">
+                                <i class="fas fa-chair"></i>
+                            </div>
+                            <h4>Aisle</h4>
+                        </div>
+                        <div class="preference-card" onclick="selectPreference(this, 'seat')">
+                            <div class="preference-icon">
+                                <i class="fas fa-chair"></i>
+                            </div>
+                            <h4>Middle</h4>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Payment Methods -->
+                <div id="payments" class="profile-section">
+                    <div class="section-header">
+                        <h2>Payment Methods</h2>
+                        <button class="btn btn-primary" onclick="addPaymentMethod()">
+                            <i class="fas fa-plus"></i> Add New Card
+                        </button>
+                    </div>
+                    
+                    <div class="saved-card-item">
+                        <div class="card-info">
+                            <div class="card-icon">
+                                <i class="fab fa-cc-visa" style="color: #1a1f71;"></i>
+                            </div>
+                            <div class="card-details">
+                                <p style="font-weight: 600;">VISA **** 4242</p>
+                                <p class="card-expiry">Expires 12/25</p>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="badge" style="background: #10b981; color: white; padding: 4px 12px; border-radius: 20px;">Default</span>
+                            <button class="btn btn-outline" style="margin-left: 12px;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="saved-card-item">
+                        <div class="card-info">
+                            <div class="card-icon">
+                                <i class="fab fa-cc-mastercard" style="color: #eb001b;"></i>
+                            </div>
+                            <div class="card-details">
+                                <p style="font-weight: 600;">Mastercard **** 5555</p>
+                                <p class="card-expiry">Expires 08/24</p>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="btn btn-outline">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 32px;">
+                        <h3 style="margin-bottom: 16px;">UPI IDs</h3>
+                        <div class="saved-card-item">
+                            <div class="card-info">
+                                <div class="card-icon">
+                                    <i class="fas fa-mobile-alt" style="color: var(--primary-color);"></i>
+                                </div>
+                                <div class="card-details">
+                                    <p style="font-weight: 600;">rahul@okhdfcbank</p>
+                                    <p class="card-expiry">UPI ID</p>
+                                </div>
+                            </div>
+                            <div>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Security -->
+                <div id="security" class="profile-section">
+                    <div class="section-header">
+                        <h2>Security Settings</h2>
+                    </div>
+                    
+                    <div style="margin-bottom: 32px;">
+                        <h3 style="margin-bottom: 16px;">Change Password</h3>
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label>Current Password</label>
+                            <input type="password" placeholder="Enter current password">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label>New Password</label>
+                            <input type="password" placeholder="Enter new password">
+                        </div>
+                        <div class="form-group" style="margin-bottom: 16px;">
+                            <label>Confirm New Password</label>
+                            <input type="password" placeholder="Confirm new password">
+                        </div>
+                        <button class="btn btn-primary">Update Password</button>
+                    </div>
+                    
+                    <div style="margin-bottom: 32px; padding-top: 32px; border-top: 1px solid var(--light-gray);">
+                        <h3 style="margin-bottom: 16px;">Two-Factor Authentication</h3>
+                        <p style="color: var(--gray); margin-bottom: 16px;">Add an extra layer of security to your account</p>
+                        <button class="btn btn-outline">Enable 2FA</button>
+                    </div>
+                    
+                    <div style="padding-top: 32px; border-top: 1px solid var(--light-gray);">
+                        <h3 style="margin-bottom: 16px; color: var(--danger-color);">Delete Account</h3>
+                        <p style="color: var(--gray); margin-bottom: 16px;">Once you delete your account, there is no going back.</p>
+                        <button class="btn btn-outline" style="border-color: var(--danger-color); color: var(--danger-color);">
+                            Delete Account
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Notifications -->
+                <div id="notifications" class="profile-section">
+                    <div class="section-header">
+                        <h2>Notification Preferences</h2>
+                        <button class="btn btn-primary">Save Preferences</button>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h3 style="margin-bottom: 16px;">Email Notifications</h3>
+                        <label class="filter-option" style="margin-bottom: 12px;">
+                            <input type="checkbox" checked>
+                            <span>Booking confirmations and updates</span>
+                        </label>
+                        <label class="filter-option" style="margin-bottom: 12px;">
+                            <input type="checkbox" checked>
+                            <span>Flight status alerts</span>
+                        </label>
+                        <label class="filter-option" style="margin-bottom: 12px;">
+                            <input type="checkbox" checked>
+                            <span>Special offers and deals</span>
+                        </label>
+                        <label class="filter-option" style="margin-bottom: 12px;">
+                            <input type="checkbox">
+                            <span>Newsletter</span>
+                        </label>
+                    </div>
+                    
+                    <div>
+                        <h3 style="margin-bottom: 16px;">SMS Notifications</h3>
+                        <label class="filter-option" style="margin-bottom: 12px;">
+                            <input type="checkbox" checked>
+                            <span>Flight check-in reminders</span>
+                        </label>
+                        <label class="filter-option" style="margin-bottom: 12px;">
+                            <input type="checkbox" checked>
+                            <span>Gate change alerts</span>
+                        </label>
+                        <label class="filter-option" style="margin-bottom: 12px;">
+                            <input type="checkbox">
+                            <span>Promotional offers</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> TravelGo</h3>
+                    <p>Your trusted travel partner for flights, hotels, and holiday packages.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/pages/flights.html">Flights</a></li>
+                        <li><a href="/pages/hotels.html">Hotels</a></li>
+                        <li><a href="/pages/packages.html">Packages</a></li>
+                        <li><a href="/pages/my-bookings.html">My Bookings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@travelgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TravelGo. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-razorpay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="/client/js/utils.js"></script>
+    <script src="/client/js/api.js"></script>
+    <script src="/client/js/auth.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is authenticated
+            if (!isAuthenticated()) {
+                window.location.href = '/pages/login.html?redirect=profile';
+                return;
+            }
+            
+            // Load user profile
+            loadUserProfile();
+            
+            // Initialize profile menu
+            initProfileMenu();
+            
+            // Check auth status
+            checkAuthStatus();
+        });
+        
+        async function loadUserProfile() {
+            try {
+                const response = await authAPI.getUser();
+                if (response.success) {
+                    const user = response.user;
+                    document.getElementById('profileName').textContent = user.name || 'User';
+                    document.getElementById('profileEmail').textContent = user.email || 'user@example.com';
+                    
+                    // Fill form fields
+                    document.getElementById('fullName').value = user.name || '';
+                    document.getElementById('email').value = user.email || '';
+                    document.getElementById('phone').value = user.phone || '';
+                    document.getElementById('dob').value = user.dob || '1990-01-01';
+                    document.getElementById('address').value = user.address || '';
+                    document.getElementById('city').value = user.city || '';
+                    document.getElementById('pincode').value = user.pincode || '';
+                    document.getElementById('state').value = user.state || '';
+                    document.getElementById('country').value = user.country || 'India';
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+            }
+        }
+        
+        function initProfileMenu() {
+            const menuItems = document.querySelectorAll('.profile-menu a');
+            const sections = document.querySelectorAll('.profile-section');
+            
+            menuItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    menuItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    
+                    const sectionId = item.dataset.section;
+                    sections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    document.getElementById(sectionId).classList.add('active');
+                });
+            });
+        }
+        
+        function editProfile() {
+            const inputs = document.querySelectorAll('#profileForm input');
+            inputs.forEach(input => {
+                input.disabled = false;
+            });
+            document.getElementById('profileActions').style.display = 'block';
+        }
+        
+        function cancelEdit() {
+            const inputs = document.querySelectorAll('#profileForm input');
+            inputs.forEach(input => {
+                input.disabled = true;
+            });
+            document.getElementById('profileActions').style.display = 'none';
+            loadUserProfile(); // Reset to saved values
+        }
+        
+        document.getElementById('profileForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const profileData = {
+                name: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                dob: document.getElementById('dob').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                pincode: document.getElementById('pincode').value,
+                state: document.getElementById('state').value,
+                country: document.getElementById('country').value
+            };
+            
+            try {
+                const response = await authAPI.updateProfile(profileData);
+                if (response.success) {
+                    alert('Profile updated successfully!');
+                    cancelEdit();
+                    loadUserProfile();
+                }
+            } catch (error) {
+                alert('Failed to update profile. Please try again.');
+            }
+        });
+        
+        function selectPreference(element, type) {
+            const parent = element.parentElement;
+            const cards = parent.querySelectorAll('.preference-card');
+            cards.forEach(card => {
+                card.classList.remove('selected');
+            });
+            element.classList.add('selected');
+        }
+        
+        function savePreferences() {
+            alert('Preferences saved successfully!');
+        }
+        
+        function addPaymentMethod() {
+            alert('Add payment method feature coming soon!');
+        }
+    </script>
+</body>
+</html>

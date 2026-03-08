@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo - Book Flights & Hotels</title>
+    
+    <!-- CSS - Paths Fixed -->
+    <link rel="stylesheet" href="/client/css/style.css">
+    <link rel="stylesheet" href="/client/css/components.css">
+    <link rel="stylesheet" href="/client/css/responsive.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Blog Card Images */
+        .blog-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .blog-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Destination Card Images */
+        .destination-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .destination-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Offer Card Icons */
+        .offer-card i {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .offer-card:hover i {
+            transform: scale(1.2);
+            color: var(--secondary-color);
+        }
+        
+        /* Feature Card Icons */
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+        }
+        
+        /* App Download Section */
+        .app-download {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 60px 0;
+            margin-top: 40px;
+        }
+        
+        .app-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .app-info h2 {
+            color: white;
+            margin-bottom: 16px;
+        }
+        
+        .app-info p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 24px;
+        }
+        
+        .app-buttons {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .app-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 12px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .app-btn:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        .app-btn i {
+            font-size: 1.5rem;
+        }
+        
+        .app-image {
+            text-align: center;
+        }
+        
+        .app-image i {
+            font-size: 6rem;
+            color: white;
+            margin-bottom: 16px;
+        }
+        
+        .app-image p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+        }
+        
+        /* Blog Section */
+        .blog {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .blog-content {
+            padding: 24px;
+        }
+        
+        .blog-category {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+        
+        .blog-content h3 {
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+        
+        .blog-content p {
+            color: var(--gray);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+        
+        .btn-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s ease;
+        }
+        
+        .btn-link:hover {
+            gap: 12px;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+        
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .features-grid,
+            .blog-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .app-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+            
+            .app-buttons {
+                justify-content: center;
+            }
+            
+            .features-grid,
+            .blog-grid,
+            .destination-grid,
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">
+                    <i class="fas fa-plane"></i>
+                    <span>TravelGo</span>
+                </a>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="/client/pages/home.html" class="active">Home</a></li>
+                    <li><a href="/client/pages/flights.html">Flights</a></li>
+                    <li><a href="/client/pages/hotels.html">Hotels</a></li>
+                    <li><a href="/client/pages/packages.html">Packages</a></li>
+                </ul>
+                
+                <div class="nav-buttons" id="authButtons">
+                    <a href="/client/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/client/pages/login.html?signup=true" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <div class="nav-profile" id="profileMenu" style="display: none;">
+                    <div class="profile-dropdown">
+                        <button class="profile-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="/client/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="/client/pages/my-bookings.html"><i class="fas fa-ticket"></i> My Bookings</a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Explore the World with TravelGo</h1>
+                <p>Book flights, hotels, and holiday packages at best prices</p>
+                
+                <!-- Search Tabs -->
+                <div class="search-tabs">
+                    <button class="tab-btn active" data-tab="flights">
+                        <i class="fas fa-plane"></i> Flights
+                    </button>
+                    <button class="tab-btn" data-tab="hotels">
+                        <i class="fas fa-hotel"></i> Hotels
+                    </button>
+                    <button class="tab-btn" data-tab="packages">
+                        <i class="fas fa-umbrella-beach"></i> Packages
+                    </button>
+                </div>
+                
+                <!-- Flights Search Form -->
+                <div id="flightsSearch" class="search-form active">
+                    <form id="flightSearchForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-plane-departure"></i> From</label>
+                                <input type="text" id="fromCity" placeholder="Enter city or airport" value="DEL" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-plane-arrival"></i> To</label>
+                                <input type="text" id="toCity" placeholder="Enter city or airport" value="BOM" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> Departure</label>
+                                <input type="date" id="departDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Passengers</label>
+                                <select id="passengers">
+                                    <option>1 Passenger</option>
+                                    <option>2 Passengers</option>
+                                    <option>3 Passengers</option>
+                                    <option>4+ Passengers</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> Return (Optional)</label>
+                                <input type="date" id="returnDate">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-chair"></i> Class</label>
+                                <select id="travelClass">
+                                    <option>Economy</option>
+                                    <option>Business</option>
+                                    <option>First Class</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-tag"></i> Promo Code</label>
+                                <input type="text" placeholder="Enter promo code">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-search"></i> Search Flights
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Hotels Search Form -->
+                <div id="hotelsSearch" class="search-form">
+                    <form id="hotelSearchForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Destination</label>
+                                <input type="text" placeholder="Enter city or hotel" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> Check-in</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> Check-out</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Guests & Rooms</label>
+                                <select>
+                                    <option>1 Guest, 1 Room</option>
+                                    <option>2 Guests, 1 Room</option>
+                                    <option>3 Guests, 1 Room</option>
+                                    <option>4 Guests, 2 Rooms</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-search"></i> Search Hotels
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Packages Search Form -->
+                <div id="packagesSearch" class="search-form">
+                    <form id="packageSearchForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Destination</label>
+                                <select>
+                                    <option>Goa</option>
+                                    <option>Manali</option>
+                                    <option>Kerala</option>
+                                    <option>Ladakh</option>
+                                    <option>Andaman</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> Start Date</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-calendar"></i> End Date</label>
+                                <input type="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-user"></i> Travelers</label>
+                                <select>
+                                    <option>2 Adults</option>
+                                    <option>2 Adults + 1 Child</option>
+                                    <option>3 Adults</option>
+                                    <option>4 Adults</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-search"></i> Search Packages
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose TravelGo?</h2>
+                <p>We make travel simple, affordable, and enjoyable</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Best Price Guarantee</h3>
+                    <p>Get the best deals on flights and hotels with our price match promise</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Customer Support</h3>
+                    <p>Round-the-clock assistance for all your travel needs</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Booking</h3>
+                    <p>Your payments and personal information are always protected</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h3>1000+ Daily Flights</h3>
+                    <p>Wide selection of flights to domestic and international destinations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Destinations -->
+    <section class="destinations">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Destinations</h2>
+                <p>Most booked destinations this month</p>
+            </div>
+            
+            <div class="destination-grid" id="popularDestinations">
+                <!-- JS will populate this with images -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="offers">
+        <div class="container">
+            <div class="section-header">
+                <h2>Special Offers</h2>
+                <p>Get exclusive deals on flights & hotels</p>
+            </div>
+            
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <div class="offer-badge">50% OFF</div>
+                    <i class="fas fa-plane"></i>
+                    <h3>Flight Deals</h3>
+                    <p>Book domestic flights starting at ₹2,499</p>
+                    <a href="/client/pages/flights.html" class="btn btn-outline">Book Now</a>
+                </div>
+                
+                <div class="offer-card">
+                    <div class="offer-badge">30% OFF</div>
+                    <i class="fas fa-hotel"></i>
+                    <h3>Hotel Deals</h3>
+                    <p>Luxury stays starting at ₹1,999/night</p>
+                    <a href="/client/pages/hotels.html" class="btn btn-outline">Book Now</a>
+                </div>
+                
+                <div class="offer-card">
+                    <div class="offer-badge">₹2000 OFF</div>
+                    <i class="fas fa-umbrella-beach"></i>
+                    <h3>Holiday Packages</h3>
+                    <p>Manali, Goa, Kerala & more</p>
+                    <a href="/client/pages/packages.html" class="btn btn-outline">View Packages</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Blog - WITH PROPER IMAGES -->
+    <section class="blog">
+        <div class="container">
+            <div class="section-header">
+                <h2>Travel Inspiration</h2>
+                <p>Tips and guides from our travel experts</p>
+            </div>
+            
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <img src="https://images.pexels.com/photos/1796727/pexels-photo-1796727.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Kyoto Japan Temple">
+                    <div class="blog-content">
+                        <span class="blog-category">Destinations</span>
+                        <h3>10 Must-Visit Places in Kyoto</h3>
+                        <p>Discover the ancient temples and modern wonders of Japan's cultural capital. From Fushimi Inari to Arashiyama Bamboo Grove.</p>
+                        <a href="#" class="btn-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <img src="https://images.pexels.com/photos/1032650/pexels-photo-1032650.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Tropical Beach Paradise">
+                    <div class="blog-content">
+                        <span class="blog-category">Tips</span>
+                        <h3>Ultimate Beach Vacation Guide</h3>
+                        <p>Everything you need to know for the perfect beach getaway. Packing tips, best beaches, and hidden gems around the world.</p>
+                        <a href="#" class="btn-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Bangkok Street Food">
+                    <div class="blog-content">
+                        <span class="blog-category">Food</span>
+                        <h3>Street Food Tour: Bangkok</h3>
+                        <p>A culinary journey through the vibrant street food scene of Bangkok. From Pad Thai to Mango Sticky Rice.</p>
+                        <a href="#" class="btn-link">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download App -->
+    <section class="app-download">
+        <div class="container">
+            <div class="app-content">
+                <div class="app-info">
+                    <h2>Download the TravelGo App</h2>
+                    <p>Get exclusive app-only deals and book your travel on the go</p>
+                    <div class="app-buttons">
+                        <a href="#" class="app-btn">
+                            <i class="fab fa-apple"></i>
+                            <span>App Store</span>
+                        </a>
+                        <a href="#" class="app-btn">
+                            <i class="fab fa-google-play"></i>
+                            <span>Google Play</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="app-image">
+                    <i class="fas fa-qrcode"></i>
+                    <p>Scan to download</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> TravelGo</h3>
+                    <p>Your trusted travel partner for flights, hotels, and holiday packages since 2020.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/client/pages/flights.html">Flights</a></li>
+                        <li><a href="/client/pages/hotels.html">Hotels</a></li>
+                        <li><a href="/client/pages/packages.html">Packages</a></li>
+                        <li><a href="/client/pages/my-bookings.html">My Bookings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@travelgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TravelGo. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-razorpay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts - Paths Fixed -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="/client/js/utils.js"></script>
+    <script src="/client/js/api.js"></script>
+    <script src="/client/js/auth.js"></script>
+    <script src="/client/js/main.js"></script>
+    
+    <script>
+        // Set default date
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const departDate = document.getElementById('departDate');
+            if (departDate) {
+                departDate.value = tomorrow.toISOString().split('T')[0];
+            }
+            
+            // Load popular destinations with images
+            loadPopularDestinations();
+            
+            // Flight search form submit
+            const flightForm = document.getElementById('flightSearchForm');
+            if (flightForm) {
+                flightForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const from = document.getElementById('fromCity').value;
+                    const to = document.getElementById('toCity').value;
+                    const date = document.getElementById('departDate').value;
+                    const passengers = document.getElementById('passengers').value;
+                    const travelClass = document.getElementById('travelClass').value;
+                    
+                    const searchParams = new URLSearchParams({
+                        from, 
+                        to, 
+                        date, 
+                        passengers, 
+                        class: travelClass.toLowerCase()
+                    });
+                    
+                    window.location.href = `/client/pages/flights.html?${searchParams.toString()}`;
+                });
+            }
+            
+            // Hotel search form submit
+            const hotelForm = document.getElementById('hotelSearchForm');
+            if (hotelForm) {
+                hotelForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const destination = this.querySelector('input[placeholder="Enter city or hotel"]').value;
+                    const checkIn = this.querySelector('input[type="date"]:first-of-type').value;
+                    const checkOut = this.querySelector('input[type="date"]:last-of-type').value;
+                    
+                    const searchParams = new URLSearchParams({
+                        destination,
+                        checkIn,
+                        checkOut
+                    });
+                    
+                    window.location.href = `/client/pages/hotels.html?${searchParams.toString()}`;
+                });
+            }
+            
+            // Package search form submit
+            const packageForm = document.getElementById('packageSearchForm');
+            if (packageForm) {
+                packageForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    window.location.href = '/pages/packages.html';
+                });
+            }
+        });
+
+        // Popular Destinations with High-Quality Images
+        function loadPopularDestinations() {
+            const destinations = [
+                {
+                    id: 1,
+                    name: 'Mumbai',
+                    country: 'India',
+                    image: 'https://images.pexels.com/photos/3768535/pexels-photo-3768535.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+                    price: '₹4,999',
+                    type: 'flight'
+                },
+                {
+                    id: 2,
+                    name: 'Goa',
+                    country: 'India',
+                    image: 'https://images.pexels.com/photos/1430676/pexels-photo-1430676.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+                    price: '₹3,499',
+                    type: 'package'
+                },
+                {
+                    id: 3,
+                    name: 'Manali',
+                    country: 'India',
+                    image: 'https://images.pexels.com/photos/14527187/pexels-photo-14527187.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+                    price: '₹6,999',
+                    type: 'hotel'
+                },
+                {
+                    id: 4,
+                    name: 'Dubai',
+                    country: 'UAE',
+                    image: 'https://images.pexels.com/photos/2832046/pexels-photo-2832046.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+                    price: '₹24,999',
+                    type: 'flight'
+                }
+            ];
+
+            const container = document.getElementById('popularDestinations');
+            if (container) {
+                let html = '';
+                destinations.forEach(dest => {
+                    html += `
+                        <div class="destination-card">
+                            <img src="${dest.image}" alt="${dest.name}" loading="lazy">
+                            <div class="destination-info">
+                                <h3>${dest.name}</h3>
+                                <p>${dest.country}</p>
+                                <div class="destination-price">
+                                    <span class="price">${dest.price}</span>
+                                    <span class="badge badge-${dest.type}">${dest.type}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Hotels - TravelGo</title>
+    
+    <!-- CSS - Paths Fixed -->
+    <link rel="stylesheet" href="/client/css/style.css">
+    <link rel="stylesheet" href="/client/css/components.css">
+    <link rel="stylesheet" href="/client/css/responsive.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Hero Background for Hotels Page */
+        .hotels-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            margin-bottom: 40px;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+        }
+        
+        .hotels-hero h1 {
+            color: white;
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .hotels-hero p {
+            color: rgba(255,255,255,0.95);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        /* Hotel Card Enhancements */
+        .hotels-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+            padding: 40px 0;
+        }
+        
+        .hotel-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            display: flex;
+            margin-bottom: 25px;
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .hotel-card:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+            transform: translateY(-5px);
+        }
+        
+        .hotel-image {
+            width: 300px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hotel-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .hotel-card:hover .hotel-image img {
+            transform: scale(1.1);
+        }
+        
+        .hotel-discount {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(245,158,11,0.3);
+            z-index: 2;
+        }
+        
+        .hotel-rating-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 700;
+            color: var(--secondary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+        
+        .hotel-rating-badge i {
+            color: #ffc107;
+        }
+        
+        .hotel-info {
+            flex: 1;
+            padding: 28px;
+        }
+        
+        .hotel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .hotel-name {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--dark);
+            transition: color 0.3s ease;
+        }
+        
+        .hotel-card:hover .hotel-name {
+            color: var(--primary-color);
+        }
+        
+        .hotel-location {
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        
+        .hotel-location i {
+            color: var(--primary-color);
+        }
+        
+        .hotel-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .amenity-tag {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            background: var(--light-gray);
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .amenity-tag:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .amenity-tag i {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+        }
+        
+        .amenity-tag:hover i {
+            color: white;
+        }
+        
+        .hotel-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--light-gray);
+        }
+        
+        .price-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .price-label {
+            color: var(--gray);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .price-amount {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1.2;
+        }
+        
+        .price-per-night {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .review-score {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .score-badge {
+            background: var(--success-color);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .review-count {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+        
+        /* Filter Sidebar Enhancements */
+        .filters-sidebar {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .filter-header h3 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-header i {
+            color: var(--primary-color);
+        }
+        
+        .star-rating {
+            color: #ffc107;
+            margin-left: 8px;
+        }
+        
+        /* Sort Bar */
+        .sort-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 16px 24px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .results-count {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+        }
+        
+        .results-count i {
+            color: var(--primary-color);
+        }
+        
+        .sort-select {
+            padding: 12px 28px;
+            border: 2px solid var(--light-gray);
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+        }
+        
+        .sort-select:hover {
+            border-color: var(--primary-color);
+        }
+        
+        /* Featured Badge */
+        .featured-badge {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .featured-badge i {
+            color: var(--secondary-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hotels-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-sidebar {
+                position: static;
+            }
+            
+            .hotel-card {
+                flex-direction: column;
+            }
+            
+            .hotel-image {
+                width: 100%;
+                height: 280px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hotels-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hotels-hero p {
+                font-size: 1rem;
+            }
+            
+            .sort-bar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .sort-select {
+                width: 100%;
+            }
+            
+            .hotel-name {
+                font-size: 1.3rem;
+            }
+            
+            .price-amount {
+                font-size: 1.6rem;
+            }
+            
+            .hotel-price {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            
+            .review-score {
+                margin-top: 10px;
+            }
+        }
+        
+        /* Animation */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hotel-card {
+            animation: slideInUp 0.5s ease;
+        }
+        
+        /* Empty State */
+        .no-hotels {
+            text-align: center;
+            padding: 80px 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        
+        .no-hotels i {
+            font-size: 4rem;
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .no-hotels h3 {
+            margin-bottom: 12px;
+            font-size: 1.5rem;
+        }
+        
+        .no-hotels p {
+            color: var(--gray);
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation - Paths Fixed -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">
+                    <i class="fas fa-plane"></i>
+                    <span>TravelGo</span>
+                </a>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="/client/pages/home.html">Home</a></li>
+                    <li><a href="/client/pages/flights.html">Flights</a></li>
+                    <li><a href="/client/pages/hotels.html" class="active">Hotels</a></li>
+                    <li><a href="/client/pages/packages.html">Packages</a></li>
+                </ul>
+                
+                <div class="nav-buttons" id="authButtons">
+                    <a href="/client/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/client/pages/login.html?signup=true" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <div class="nav-profile" id="profileMenu" style="display: none;">
+                    <div class="profile-dropdown">
+                        <button class="profile-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="/client/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="/client/pages/my-bookings.html"><i class="fas fa-ticket"></i> My Bookings</a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Background Image and Search Form -->
+    <section class="hotels-hero">
+        <div class="container">
+            <h1>Find Your Perfect Stay</h1>
+            <p>Discover luxury hotels, resorts, and homestays at the best prices</p>
+            
+            <!-- HOTEL SEARCH FORM - ADDED HERE -->
+            <div style="max-width: 800px; margin: 40px auto 0;">
+                <form id="hotelSearchForm" style="display: flex; gap: 15px; background: white; padding: 20px; border-radius: 50px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+                    <div style="flex: 2; display: flex; align-items: center; gap: 10px; padding: 0 15px;">
+                        <i class="fas fa-map-marker-alt" style="color: var(--primary-color);"></i>
+                        <input type="text" id="destinationInput" placeholder="Where are you going?" value="Mumbai" style="width: 100%; border: none; outline: none; font-size: 1rem;" required>
+                    </div>
+                    <div style="flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 15px; border-left: 2px solid var(--light-gray);">
+                        <i class="fas fa-calendar" style="color: var(--primary-color);"></i>
+                        <input type="date" id="checkInInput" style="border: none; outline: none; font-size: 1rem;" required>
+                    </div>
+                    <div style="flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 15px; border-left: 2px solid var(--light-gray);">
+                        <i class="fas fa-calendar" style="color: var(--primary-color);"></i>
+                        <input type="date" id="checkOutInput" style="border: none; outline: none; font-size: 1rem;" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="border-radius: 40px; padding: 15px 35px;">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="hotels-container">
+            <!-- Filters Sidebar - Enhanced -->
+            <div class="filters-sidebar">
+                <div class="filter-header">
+                    <h3>
+                        <i class="fas fa-sliders-h"></i>
+                        Filter Hotels
+                    </h3>
+                    <span class="reset-filters" id="clearFilters" style="cursor: pointer; color: var(--gray);">
+                        <i class="fas fa-redo-alt"></i> Reset
+                    </span>
+                </div>
+                
+                <div class="filter-section">
+                    <h3>Price Range (per night)</h3>
+                    <div class="price-range">
+                        <input type="range" class="price-slider" id="priceSlider" min="0" max="50000" step="1000" value="25000">
+                        <div class="price-values">
+                            <span>₹0</span>
+                            <span id="selectedPrice">₹25,000+</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h3>Star Rating</h3>
+                    <label class="filter-option">
+                        <input type="checkbox" value="5" class="star-filter">
+                        <span>★★★★★ <span style="color: #ffc107;">(5 Star)</span></span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="4" class="star-filter">
+                        <span>★★★★ <span style="color: #ffc107;">(4 Star)</span></span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="3" class="star-filter">
+                        <span>★★★ <span style="color: #ffc107;">(3 Star)</span></span>
+                    </label>
+                </div>
+                
+                <div class="filter-section">
+                    <h3><i class="fas fa-concierge-bell"></i> Hotel Amenities</h3>
+                    <label class="filter-option">
+                        <input type="checkbox" value="pool" class="amenity-filter">
+                        <span><i class="fas fa-swimmer" style="color: var(--primary-color); width: 20px;"></i> Swimming Pool</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="spa" class="amenity-filter">
+                        <span><i class="fas fa-spa" style="color: var(--primary-color); width: 20px;"></i> Spa</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="restaurant" class="amenity-filter">
+                        <span><i class="fas fa-utensils" style="color: var(--primary-color); width: 20px;"></i> Restaurant</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="wifi" class="amenity-filter">
+                        <span><i class="fas fa-wifi" style="color: var(--primary-color); width: 20px;"></i> Free WiFi</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="gym" class="amenity-filter">
+                        <span><i class="fas fa-dumbbell" style="color: var(--primary-color); width: 20px;"></i> Gym</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="parking" class="amenity-filter">
+                        <span><i class="fas fa-parking" style="color: var(--primary-color); width: 20px;"></i> Free Parking</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="breakfast" class="amenity-filter">
+                        <span><i class="fas fa-coffee" style="color: var(--primary-color); width: 20px;"></i> Breakfast Included</span>
+                    </label>
+                </div>
+                
+                <div class="filter-section">
+                    <h3><i class="fas fa-building"></i> Property Type</h3>
+                    <label class="filter-option">
+                        <input type="checkbox" value="hotel" class="type-filter">
+                        <span>Hotel</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="resort" class="type-filter">
+                        <span>Resort</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="apartment" class="type-filter">
+                        <span>Apartment</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="villa" class="type-filter">
+                        <span>Villa</span>
+                    </label>
+                </div>
+                
+                <button class="btn btn-primary" id="applyFilters" style="width: 100%;">
+                    <i class="fas fa-check"></i> Apply Filters
+                </button>
+            </div>
+            
+            <!-- Hotels List -->
+            <div>
+                <!-- Sort Bar -->
+                <div class="sort-bar">
+                    <div class="results-count" id="resultsCount">
+                        <i class="fas fa-hotel"></i>
+                        <span>6 hotels found in Mumbai</span>
+                    </div>
+                    <select class="sort-select" id="sortHotels">
+                        <option value="relevance">Sort by: Relevance</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Rating: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </div>
+                
+                <!-- Hotels List Container -->
+                <div class="hotels-list" id="hotelsList">
+                    <div class="loader-container" id="loader" style="display: none;">
+                        <div class="loader"></div>
+                        <p>Searching for the best hotels...</p>
+                    </div>
+                    
+                    <!-- HOTEL 1 - Taj Mahal Palace -->
+                    <div class="hotel-card">
+                        <div class="hotel-image">
+                            <span class="hotel-discount">30% OFF</span>
+                            <span class="hotel-rating-badge">
+                                <i class="fas fa-star"></i> 4.8
+                            </span>
+                            <img src="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Taj Mahal Palace Mumbai">
+                            <span class="featured-badge">
+                                <i class="fas fa-crown"></i> Featured
+                            </span>
+                        </div>
+                        <div class="hotel-info">
+                            <div class="hotel-header">
+                                <div>
+                                    <h3 class="hotel-name">Taj Mahal Palace</h3>
+                                    <div class="hotel-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        Colaba, Mumbai
+                                    </div>
+                                </div>
+                                <div class="review-score">
+                                    <span class="score-badge">4.8</span>
+                                    <span class="review-count">(3.2k reviews)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="hotel-amenities">
+                                <span class="amenity-tag"><i class="fas fa-swimmer"></i> Pool</span>
+                                <span class="amenity-tag"><i class="fas fa-spa"></i> Spa</span>
+                                <span class="amenity-tag"><i class="fas fa-wifi"></i> Free WiFi</span>
+                                <span class="amenity-tag"><i class="fas fa-dumbbell"></i> Gym</span>
+                                <span class="amenity-tag"><i class="fas fa-utensils"></i> Restaurant</span>
+                            </div>
+                            
+                            <div class="hotel-price">
+                                <div class="price-info">
+                                    <span class="price-label">Starting from</span>
+                                    <span class="price-amount">₹8,999</span>
+                                    <span class="price-per-night">/night</span>
+                                </div>
+                                <button class="btn btn-primary" onclick="viewHotelDetails('HT001')">
+                                    <i class="fas fa-eye"></i> View Deal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- HOTEL 2 - The Oberoi -->
+                    <div class="hotel-card">
+                        <div class="hotel-image">
+                            <span class="hotel-discount">25% OFF</span>
+                            <span class="hotel-rating-badge">
+                                <i class="fas fa-star"></i> 4.9
+                            </span>
+                            <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="The Oberoi Mumbai">
+                            <span class="featured-badge">
+                                <i class="fas fa-crown"></i> Luxury
+                            </span>
+                        </div>
+                        <div class="hotel-info">
+                            <div class="hotel-header">
+                                <div>
+                                    <h3 class="hotel-name">The Oberoi</h3>
+                                    <div class="hotel-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        Nariman Point, Mumbai
+                                    </div>
+                                </div>
+                                <div class="review-score">
+                                    <span class="score-badge">4.9</span>
+                                    <span class="review-count">(2.8k reviews)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="hotel-amenities">
+                                <span class="amenity-tag"><i class="fas fa-swimmer"></i> Pool</span>
+                                <span class="amenity-tag"><i class="fas fa-spa"></i> Spa</span>
+                                <span class="amenity-tag"><i class="fas fa-wifi"></i> Free WiFi</span>
+                                <span class="amenity-tag"><i class="fas fa-dumbbell"></i> Gym</span>
+                                <span class="amenity-tag"><i class="fas fa-coffee"></i> Breakfast</span>
+                            </div>
+                            
+                            <div class="hotel-price">
+                                <div class="price-info">
+                                    <span class="price-label">Starting from</span>
+                                    <span class="price-amount">₹12,999</span>
+                                    <span class="price-per-night">/night</span>
+                                </div>
+                                <button class="btn btn-primary" onclick="viewHotelDetails('HT002')">
+                                    <i class="fas fa-eye"></i> View Deal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- HOTEL 3 - ITC Grand Chola -->
+                    <div class="hotel-card">
+                        <div class="hotel-image">
+                            <span class="hotel-discount">20% OFF</span>
+                            <span class="hotel-rating-badge">
+                                <i class="fas fa-star"></i> 4.7
+                            </span>
+                            <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="ITC Grand Chola Chennai">
+                        </div>
+                        <div class="hotel-info">
+                            <div class="hotel-header">
+                                <div>
+                                    <h3 class="hotel-name">ITC Grand Chola</h3>
+                                    <div class="hotel-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        Guindy, Chennai
+                                    </div>
+                                </div>
+                                <div class="review-score">
+                                    <span class="score-badge">4.7</span>
+                                    <span class="review-count">(4.1k reviews)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="hotel-amenities">
+                                <span class="amenity-tag"><i class="fas fa-swimmer"></i> Pool</span>
+                                <span class="amenity-tag"><i class="fas fa-spa"></i> Spa</span>
+                                <span class="amenity-tag"><i class="fas fa-wifi"></i> Free WiFi</span>
+                                <span class="amenity-tag"><i class="fas fa-parking"></i> Parking</span>
+                                <span class="amenity-tag"><i class="fas fa-utensils"></i> Restaurant</span>
+                            </div>
+                            
+                            <div class="hotel-price">
+                                <div class="price-info">
+                                    <span class="price-label">Starting from</span>
+                                    <span class="price-amount">₹7,499</span>
+                                    <span class="price-per-night">/night</span>
+                                </div>
+                                <button class="btn btn-primary" onclick="viewHotelDetails('HT003')">
+                                    <i class="fas fa-eye"></i> View Deal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- HOTEL 4 - The Leela Palace -->
+                    <div class="hotel-card">
+                        <div class="hotel-image">
+                            <span class="hotel-discount">15% OFF</span>
+                            <span class="hotel-rating-badge">
+                                <i class="fas fa-star"></i> 4.8
+                            </span>
+                            <img src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="The Leela Palace Bengaluru">
+                            <span class="featured-badge">
+                                <i class="fas fa-crown"></i> Featured
+                            </span>
+                        </div>
+                        <div class="hotel-info">
+                            <div class="hotel-header">
+                                <div>
+                                    <h3 class="hotel-name">The Leela Palace</h3>
+                                    <div class="hotel-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        Old Airport Road, Bengaluru
+                                    </div>
+                                </div>
+                                <div class="review-score">
+                                    <span class="score-badge">4.8</span>
+                                    <span class="review-count">(3.5k reviews)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="hotel-amenities">
+                                <span class="amenity-tag"><i class="fas fa-swimmer"></i> Pool</span>
+                                <span class="amenity-tag"><i class="fas fa-spa"></i> Spa</span>
+                                <span class="amenity-tag"><i class="fas fa-wifi"></i> Free WiFi</span>
+                                <span class="amenity-tag"><i class="fas fa-dumbbell"></i> Gym</span>
+                                <span class="amenity-tag"><i class="fas fa-tennis-ball"></i> Tennis</span>
+                            </div>
+                            
+                            <div class="hotel-price">
+                                <div class="price-info">
+                                    <span class="price-label">Starting from</span>
+                                    <span class="price-amount">₹8,499</span>
+                                    <span class="price-per-night">/night</span>
+                                </div>
+                                <button class="btn btn-primary" onclick="viewHotelDetails('HT004')">
+                                    <i class="fas fa-eye"></i> View Deal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- HOTEL 5 - JW Marriott -->
+                    <div class="hotel-card">
+                        <div class="hotel-image">
+                            <span class="hotel-discount">25% OFF</span>
+                            <span class="hotel-rating-badge">
+                                <i class="fas fa-star"></i> 4.7
+                            </span>
+                            <img src="https://images.pexels.com/photos/1134176/pexels-photo-1134176.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="JW Marriott Mumbai">
+                        </div>
+                        <div class="hotel-info">
+                            <div class="hotel-header">
+                                <div>
+                                    <h3 class="hotel-name">JW Marriott</h3>
+                                    <div class="hotel-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        Juhu, Mumbai
+                                    </div>
+                                </div>
+                                <div class="review-score">
+                                    <span class="score-badge">4.7</span>
+                                    <span class="review-count">(2.9k reviews)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="hotel-amenities">
+                                <span class="amenity-tag"><i class="fas fa-swimmer"></i> Pool</span>
+                                <span class="amenity-tag"><i class="fas fa-wifi"></i> Free WiFi</span>
+                                <span class="amenity-tag"><i class="fas fa-dumbbell"></i> Gym</span>
+                                <span class="amenity-tag"><i class="fas fa-beer"></i> Bar</span>
+                                <span class="amenity-tag"><i class="fas fa-utensils"></i> Restaurant</span>
+                            </div>
+                            
+                            <div class="hotel-price">
+                                <div class="price-info">
+                                    <span class="price-label">Starting from</span>
+                                    <span class="price-amount">₹9,999</span>
+                                    <span class="price-per-night">/night</span>
+                                </div>
+                                <button class="btn btn-primary" onclick="viewHotelDetails('HT005')">
+                                    <i class="fas fa-eye"></i> View Deal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- HOTEL 6 - The Park -->
+                    <div class="hotel-card">
+                        <div class="hotel-image">
+                            <span class="hotel-discount">35% OFF</span>
+                            <span class="hotel-rating-badge">
+                                <i class="fas fa-star"></i> 4.5
+                            </span>
+                            <img src="https://images.pexels.com/photos/2034335/pexels-photo-2034335.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="The Park Kolkata">
+                        </div>
+                        <div class="hotel-info">
+                            <div class="hotel-header">
+                                <div>
+                                    <h3 class="hotel-name">The Park</h3>
+                                    <div class="hotel-location">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        Park Street, Kolkata
+                                    </div>
+                                </div>
+                                <div class="review-score">
+                                    <span class="score-badge">4.5</span>
+                                    <span class="review-count">(1.8k reviews)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="hotel-amenities">
+                                <span class="amenity-tag"><i class="fas fa-swimmer"></i> Pool</span>
+                                <span class="amenity-tag"><i class="fas fa-wifi"></i> Free WiFi</span>
+                                <span class="amenity-tag"><i class="fas fa-dumbbell"></i> Gym</span>
+                                <span class="amenity-tag"><i class="fas fa-spa"></i> Spa</span>
+                                <span class="amenity-tag"><i class="fas fa-coffee"></i> Cafe</span>
+                            </div>
+                            
+                            <div class="hotel-price">
+                                <div class="price-info">
+                                    <span class="price-label">Starting from</span>
+                                    <span class="price-amount">₹5,999</span>
+                                    <span class="price-per-night">/night</span>
+                                </div>
+                                <button class="btn btn-primary" onclick="viewHotelDetails('HT006')">
+                                    <i class="fas fa-eye"></i> View Deal
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer - Paths Fixed -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> TravelGo</h3>
+                    <p>Your trusted travel partner for flights, hotels, and holiday packages.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/client/pages/flights.html">Flights</a></li>
+                        <li><a href="/client/pages/hotels.html">Hotels</a></li>
+                        <li><a href="/client/pages/packages.html">Packages</a></li>
+                        <li><a href="/client/pages/my-bookings.html">My Bookings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@travelgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TravelGo. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-razorpay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts - Paths Fixed -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="/client/js/utils.js"></script>
+    <script src="/client/js/api.js"></script>
+    <script src="/client/js/auth.js"></script>
+    <script src="/client/js/hotels.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default dates
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const dayAfter = new Date(today);
+            dayAfter.setDate(dayAfter.getDate() + 2);
+            
+            const checkInInput = document.getElementById('checkInInput');
+            const checkOutInput = document.getElementById('checkOutInput');
+            
+            if (checkInInput) {
+                checkInInput.value = tomorrow.toISOString().split('T')[0];
+                checkInInput.min = tomorrow.toISOString().split('T')[0];
+            }
+            
+            if (checkOutInput) {
+                checkOutInput.value = dayAfter.toISOString().split('T')[0];
+                checkOutInput.min = dayAfter.toISOString().split('T')[0];
+            }
+            
+            // Get search params from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const destination = urlParams.get('destination') || 'Mumbai';
+            const checkIn = urlParams.get('checkIn') || '';
+            const checkOut = urlParams.get('checkOut') || '';
+            
+            // Update destination input if URL has params
+            const destinationInput = document.getElementById('destinationInput');
+            if (destinationInput && urlParams.get('destination')) {
+                destinationInput.value = destination;
+            }
+            
+            // Update date inputs if URL has params
+            if (checkInInput && checkIn) checkInInput.value = checkIn;
+            if (checkOutInput && checkOut) checkOutInput.value = checkOut;
+            
+            // Update results count
+            const resultsCount = document.querySelector('.results-count span');
+            if (resultsCount) {
+                resultsCount.textContent = `6 hotels found in ${destination}`;
+            }
+            
+            // Check auth status
+            checkAuthStatus();
+            
+            // Initialize price slider
+            const priceSlider = document.getElementById('priceSlider');
+            if (priceSlider) {
+                priceSlider.addEventListener('input', function() {
+                    document.getElementById('selectedPrice').textContent = 
+                        '₹' + parseInt(this.value).toLocaleString('en-IN') + '+';
+                });
+            }
+            
+            // Clear filters button
+            const clearBtn = document.getElementById('clearFilters');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-option input').forEach(cb => {
+                        cb.checked = false;
+                    });
+                    if (priceSlider) {
+                        priceSlider.value = 50000;
+                        document.getElementById('selectedPrice').textContent = '₹50,000+';
+                    }
+                });
+            }
+            
+            // Apply filters button
+            const applyBtn = document.getElementById('applyFilters');
+            if (applyBtn) {
+                applyBtn.addEventListener('click', function() {
+                    alert('Filters applied! In real app, this would filter the hotels.');
+                });
+            }
+            
+            // Sort select
+            const sortSelect = document.getElementById('sortHotels');
+            if (sortSelect) {
+                sortSelect.addEventListener('change', function() {
+                    alert(`Sorting by: ${this.options[this.selectedIndex].text}`);
+                });
+            }
+            
+            // HOTEL SEARCH FORM - SUBMIT HANDLER
+            const hotelSearchForm = document.getElementById('hotelSearchForm');
+            if (hotelSearchForm) {
+                hotelSearchForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const destination = document.getElementById('destinationInput').value;
+                    const checkIn = document.getElementById('checkInInput').value;
+                    const checkOut = document.getElementById('checkOutInput').value;
+                    
+                    // Validate dates
+                    if (!destination) {
+                        alert('Please enter a destination');
+                        return;
+                    }
+                    
+                    if (!checkIn || !checkOut) {
+                        alert('Please select check-in and check-out dates');
+                        return;
+                    }
+                    
+                    if (new Date(checkIn) >= new Date(checkOut)) {
+                        alert('Check-out date must be after check-in date');
+                        return;
+                    }
+                    
+                    // Create search params
+                    const searchParams = new URLSearchParams({
+                        destination: destination,
+                        checkIn: checkIn,
+                        checkOut: checkOut
+                    });
+                    
+                    // Redirect to same page with search params
+                    window.location.href = `/client/pages/hotels.html?${searchParams.toString()}`;
+                });
+            }
+        });
+
+        // View hotel details function
+        window.viewHotelDetails = function(hotelId) {
+            if (!isAuthenticated()) {
+                // Store hotel ID in session for redirect
+                sessionStorage.setItem('redirectHotelId', hotelId);
+                window.location.href = `/client/pages/login.html?redirect=hotels&hotel=${hotelId}`;
+                return;
+            }
+            
+            // Get current search params
+            const urlParams = new URLSearchParams(window.location.search);
+            const checkIn = urlParams.get('checkIn') || document.getElementById('checkInInput')?.value || '';
+            const checkOut = urlParams.get('checkOut') || document.getElementById('checkOutInput')?.value || '';
+            
+            // Redirect to booking page with hotel details
+            window.location.href = `/client/pages/booking.html?hotelId=${hotelId}&type=hotel&checkIn=${checkIn}&checkOut=${checkOut}`;
+        };
+    </script>
+</body>
+</html>

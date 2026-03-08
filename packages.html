@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holiday Packages - TravelGo</title>
+    
+    <!-- CSS - Paths Fixed -->
+    <link rel="stylesheet" href="/client/css/style.css">
+    <link rel="stylesheet" href="/client/css/components.css">
+    <link rel="stylesheet" href="/client/css/responsive.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .packages-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.pexels.com/photos/386009/pexels-photo-386009.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 40px;
+        }
+        
+        .packages-hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 16px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .packages-hero p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 40px 0;
+        }
+        
+        .package-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+        
+        .package-image {
+            height: 240px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .package-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .package-card:hover .package-image img {
+            transform: scale(1.1);
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(245,158,11,0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .package-duration {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(5px);
+            z-index: 2;
+        }
+        
+        .package-duration i {
+            color: var(--secondary-color);
+        }
+        
+        .package-content {
+            padding: 28px;
+        }
+        
+        .package-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .package-title h3 {
+            font-size: 1.5rem;
+            margin: 0;
+            font-weight: 700;
+            transition: color 0.3s ease;
+        }
+        
+        .package-card:hover .package-title h3 {
+            color: var(--primary-color);
+        }
+        
+        .package-rating {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #f59e0b;
+            background: rgba(245,158,11,0.1);
+            padding: 6px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        
+        .package-location {
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        
+        .package-location i {
+            color: var(--primary-color);
+        }
+        
+        .package-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            background: var(--light-gray);
+            padding: 6px 16px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .feature:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .feature i {
+            color: var(--success-color);
+        }
+        
+        .feature:hover i {
+            color: white;
+        }
+        
+        .package-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .price-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .price-label {
+            color: var(--gray);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .price-amount {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1.2;
+        }
+        
+        .price-per-person {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .category-filters {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin: 20px 0 20px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            padding: 14px 32px;
+            border: 2px solid var(--light-gray);
+            background: white;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+        
+        .category-btn:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37,99,235,0.3);
+        }
+        
+        .category-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .packages-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .packages-hero p {
+                font-size: 1rem;
+            }
+            
+            .packages-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .category-btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .package-title {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .package-price {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .package-card {
+            animation: fadeInUp 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation - Paths Fixed -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">
+                    <i class="fas fa-plane"></i>
+                    <span>TravelGo</span>
+                </a>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="/client/pages/home.html">Home</a></li>
+                    <li><a href="/client/pages/flights.html">Flights</a></li>
+                    <li><a href="/client/pages/hotels.html">Hotels</a></li>
+                    <li><a href="/client/pages/packages.html" class="active">Packages</a></li>
+                </ul>
+                
+                <div class="nav-buttons" id="authButtons">
+                    <a href="/client/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/client/pages/login.html?signup=true" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <div class="nav-profile" id="profileMenu" style="display: none;">
+                    <div class="profile-dropdown">
+                        <button class="profile-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="/client/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="/client/pages/my-bookings.html"><i class="fas fa-ticket"></i> My Bookings</a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="packages-hero">
+        <div class="container">
+            <h1>Discover Amazing Holiday Packages</h1>
+            <p>Hand-picked destinations, best prices, and unforgettable experiences</p>
+        </div>
+    </section>
+
+    <!-- Category Filters -->
+    <div class="container">
+        <div class="category-filters">
+            <button class="category-btn active" data-category="all">All Packages (12)</button>
+            <button class="category-btn" data-category="beach">Beach</button>
+            <button class="category-btn" data-category="hill">Hill Stations</button>
+            <button class="category-btn" data-category="heritage">Heritage</button>
+            <button class="category-btn" data-category="adventure">Adventure</button>
+            <button class="category-btn" data-category="international">International</button>
+        </div>
+    </div>
+
+    <!-- Packages Grid -->
+    <div class="container">
+        <div class="packages-grid" id="packagesGrid">
+            <!-- Packages will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Why Book With Us -->
+    <section style="background: var(--light-gray); padding: 80px 0; margin-top: 60px;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Book Packages With Us?</h2>
+                <p>Everything you need for a perfect vacation</p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 50px;">
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 20px;">
+                        <i class="fas fa-tag"></i>
+                    </div>
+                    <h4 style="margin-bottom: 12px;">Best Price Guarantee</h4>
+                    <p style="color: var(--gray);">Get the best deals on packages with our price match promise</p>
+                </div>
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 20px;">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h4 style="margin-bottom: 12px;">24/7 Support</h4>
+                    <p style="color: var(--gray);">Assistance throughout your trip, anytime you need</p>
+                </div>
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 20px;">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h4 style="margin-bottom: 12px;">Expertly Curated</h4>
+                    <p style="color: var(--gray);">Hand-picked itineraries by travel experts</p>
+                </div>
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 20px;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h4 style="margin-bottom: 12px;">Safe & Secure</h4>
+                    <p style="color: var(--gray);">Your safety and security is our top priority</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer - Paths Fixed -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> TravelGo</h3>
+                    <p>Your trusted travel partner for flights, hotels, and holiday packages.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/client/pages/flights.html">Flights</a></li>
+                        <li><a href="/client/pages/hotels.html">Hotels</a></li>
+                        <li><a href="/client/pages/packages.html">Packages</a></li>
+                        <li><a href="/client/pages/my-bookings.html">My Bookings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@travelgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TravelGo. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-razorpay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts - Paths Fixed -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="/client/js/utils.js"></script>
+    <script src="/client/js/api.js"></script>
+    <script src="/client/js/auth.js"></script>
+    
+    <script>
+        // 12 PACKAGES WITH HIGH-QUALITY IMAGES AND DISCOUNTS
+        const packages = [
+            {
+                id: 1,
+                title: "Goa Beach Holiday",
+                location: "Goa, India",
+                duration: "4 Nights / 5 Days",
+                price: 14999,
+                originalPrice: 24999,
+                discount: 40,
+                rating: 4.7,
+                reviews: 1245,
+                image: "https://images.pexels.com/photos/1430676/pexels-photo-1430676.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "beach",
+                features: ["Flights", "4* Resort", "Breakfast", "Sightseeing", "Water Sports"],
+                badge: "40% OFF"
+            },
+            {
+                id: 2,
+                title: "Manali Winter Escape",
+                location: "Manali, Himachal Pradesh",
+                duration: "3 Nights / 4 Days",
+                price: 12999,
+                originalPrice: 18999,
+                discount: 32,
+                rating: 4.8,
+                reviews: 892,
+                image: "https://images.pexels.com/photos/14527187/pexels-photo-14527187.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "hill",
+                features: ["Flights", "Snow Activities", "Bonfire", "Sightseeing", "Meals"],
+                badge: "32% OFF"
+            },
+            {
+                id: 3,
+                title: "Kerala Backwaters",
+                location: "Kerala, India",
+                duration: "5 Nights / 6 Days",
+                price: 18999,
+                originalPrice: 27999,
+                discount: 32,
+                rating: 4.9,
+                reviews: 1567,
+                image: "https://images.pexels.com/photos/12572768/pexels-photo-12572768.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "heritage",
+                features: ["Houseboat", "Ayurveda", "Meals", "Sightseeing", "Transfers"],
+                badge: "32% OFF"
+            },
+            {
+                id: 4,
+                title: "Jaipur Royal Heritage",
+                location: "Jaipur, Rajasthan",
+                duration: "3 Nights / 4 Days",
+                price: 13999,
+                originalPrice: 19999,
+                discount: 30,
+                rating: 4.6,
+                reviews: 734,
+                image: "https://images.pexels.com/photos/1461974/pexels-photo-1461974.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "heritage",
+                features: ["Palace Hotel", "Elephant Ride", "Guide", "Meals", "Sightseeing"],
+                badge: "30% OFF"
+            },
+            {
+                id: 5,
+                title: "Ladakh Adventure",
+                location: "Ladakh, Jammu & Kashmir",
+                duration: "6 Nights / 7 Days",
+                price: 24999,
+                originalPrice: 32999,
+                discount: 24,
+                rating: 4.9,
+                reviews: 623,
+                image: "https://images.pexels.com/photos/17178410/pexels-photo-17178410/free-photo-of-view-of-snow-capped-mountains-in-ladakh-india.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "adventure",
+                features: ["Camping", "Jeep Safari", "Biking", "Permits", "Meals"],
+                badge: "24% OFF"
+            },
+            {
+                id: 6,
+                title: "Thailand Highlights",
+                location: "Bangkok & Pattaya",
+                duration: "5 Nights / 6 Days",
+                price: 35999,
+                originalPrice: 45999,
+                discount: 22,
+                rating: 4.7,
+                reviews: 1123,
+                image: "https://images.pexels.com/photos/4208808/pexels-photo-4208808.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "international",
+                features: ["Flights", "4* Hotels", "Visa", "Island Tour", "Meals"],
+                badge: "22% OFF"
+            },
+            {
+                id: 7,
+                title: "Dubai Luxury",
+                location: "Dubai, UAE",
+                duration: "4 Nights / 5 Days",
+                price: 45999,
+                originalPrice: 58999,
+                discount: 22,
+                rating: 4.8,
+                reviews: 934,
+                image: "https://images.pexels.com/photos/2832046/pexels-photo-2832046.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "international",
+                features: ["5* Hotels", "Desert Safari", "Burj Khalifa", "Visa", "Meals"],
+                badge: "22% OFF"
+            },
+            {
+                id: 8,
+                title: "Andaman Island",
+                location: "Andaman & Nicobar",
+                duration: "5 Nights / 6 Days",
+                price: 28999,
+                originalPrice: 36999,
+                discount: 22,
+                rating: 4.8,
+                reviews: 845,
+                image: "https://images.pexels.com/photos/2993463/pexels-photo-2993463.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "beach",
+                features: ["Resort", "Water Sports", "Ferry", "Sightseeing", "Meals"],
+                badge: "22% OFF"
+            },
+            {
+                id: 9,
+                title: "Shimla Manali",
+                location: "Himachal Pradesh",
+                duration: "4 Nights / 5 Days",
+                price: 15999,
+                originalPrice: 22999,
+                discount: 30,
+                rating: 4.6,
+                reviews: 567,
+                image: "https://images.pexels.com/photos/14527187/pexels-photo-14527187.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "hill",
+                features: ["Flights", "Hotels", "Sightseeing", "Meals", "Transfers"],
+                badge: "30% OFF"
+            },
+            {
+                id: 10,
+                title: "Rishikesh Yoga Retreat",
+                location: "Rishikesh, Uttarakhand",
+                duration: "3 Nights / 4 Days",
+                price: 11999,
+                originalPrice: 16999,
+                discount: 29,
+                rating: 4.7,
+                reviews: 423,
+                image: "https://images.pexels.com/photos/1642018/pexels-photo-1642018.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "heritage",
+                features: ["Yoga", "Meditation", "Ayurveda", "River Rafting", "Meals"],
+                badge: "29% OFF"
+            },
+            {
+                id: 11,
+                title: "Maldives Honeymoon",
+                location: "Maldives",
+                duration: "5 Nights / 6 Days",
+                price: 79999,
+                originalPrice: 99999,
+                discount: 20,
+                rating: 4.9,
+                reviews: 789,
+                image: "https://images.pexels.com/photos/1268855/pexels-photo-1268855.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "international",
+                features: ["Overwater Villa", "Flights", "All Meals", "Spa", "Water Sports"],
+                badge: "20% OFF"
+            },
+            {
+                id: 12,
+                title: "Coorg Coffee Plantation",
+                location: "Coorg, Karnataka",
+                duration: "2 Nights / 3 Days",
+                price: 8999,
+                originalPrice: 12999,
+                discount: 31,
+                rating: 4.5,
+                reviews: 345,
+                image: "https://images.pexels.com/photos/623860/pexels-photo-623860.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+                category: "hill",
+                features: ["Resort", "Coffee Plantation", "Nature Walk", "Meals", "Sightseeing"],
+                badge: "31% OFF"
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            displayPackages('all');
+            initCategoryFilters();
+            checkAuthStatus();
+            
+            // Update category button counts
+            updateCategoryCounts();
+        });
+
+        function displayPackages(category) {
+            const grid = document.getElementById('packagesGrid');
+            
+            let filteredPackages = packages;
+            if (category !== 'all') {
+                filteredPackages = packages.filter(pkg => pkg.category === category);
+            }
+            
+            if (filteredPackages.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column: 1/-1; text-align: center; padding: 80px 20px;">
+                        <i class="fas fa-umbrella-beach" style="font-size: 4rem; color: var(--gray); margin-bottom: 20px;"></i>
+                        <h3>No Packages Found</h3>
+                        <p style="color: var(--gray); margin-top: 10px;">Try selecting a different category</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            filteredPackages.forEach(pkg => {
+                html += `
+                    <div class="package-card" data-category="${pkg.category}">
+                        <div class="package-image">
+                            <img src="${pkg.image}" alt="${pkg.title}" loading="lazy">
+                            <span class="package-badge">${pkg.badge}</span>
+                            <span class="package-duration">
+                                <i class="fas fa-clock"></i> ${pkg.duration}
+                            </span>
+                        </div>
+                        <div class="package-content">
+                            <div class="package-title">
+                                <h3>${pkg.title}</h3>
+                                <div class="package-rating">
+                                    <i class="fas fa-star"></i>
+                                    <span>${pkg.rating}</span>
+                                    <span style="color: var(--gray); font-size: 0.85rem;">(${pkg.reviews})</span>
+                                </div>
+                            </div>
+                            <div class="package-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${pkg.location}</span>
+                            </div>
+                            <div class="package-features">
+                                ${pkg.features.slice(0, 3).map(f => `
+                                    <span class="feature">
+                                        <i class="fas fa-check-circle"></i>
+                                        ${f}
+                                    </span>
+                                `).join('')}
+                                <span class="feature">
+                                    <i class="fas fa-plus-circle"></i>
+                                    ${pkg.features.length - 3} more
+                                </span>
+                            </div>
+                            <div class="package-price">
+                                <div class="price-info">
+                                    <span class="price-label">Starting from</span>
+                                    <span class="price-amount">${formatCurrency(pkg.price)}</span>
+                                    <span class="price-per-person">per person</span>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span style="color: var(--gray); text-decoration: line-through; font-size: 0.95rem;">
+                                        ${formatCurrency(pkg.originalPrice)}
+                                    </span>
+                                    <span style="display: block; color: var(--success-color); font-weight: 700; font-size: 1.1rem; margin-top: 5px;">
+                                        Save ${pkg.discount}%
+                                    </span>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" style="width: 100%; margin-top: 25px; padding: 14px;" onclick="bookPackage('${pkg.id}')">
+                                <i class="fas fa-calendar-check"></i> Book Package
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            grid.innerHTML = html;
+            
+            // Update results count
+            const resultsSpan = document.querySelector('.category-btn.active');
+            if (resultsSpan) {
+                const count = filteredPackages.length;
+                if (category === 'all') {
+                    resultsSpan.textContent = `All Packages (${count})`;
+                }
+            }
+        }
+
+        function initCategoryFilters() {
+            const filters = document.querySelectorAll('.category-btn');
+            filters.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filters.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    displayPackages(btn.dataset.category);
+                });
+            });
+        }
+
+        function updateCategoryCounts() {
+            const categories = {
+                'all': packages.length,
+                'beach': packages.filter(p => p.category === 'beach').length,
+                'hill': packages.filter(p => p.category === 'hill').length,
+                'heritage': packages.filter(p => p.category === 'heritage').length,
+                'adventure': packages.filter(p => p.category === 'adventure').length,
+                'international': packages.filter(p => p.category === 'international').length
+            };
+            
+            const allBtn = document.querySelector('.category-btn[data-category="all"]');
+            if (allBtn) allBtn.textContent = `All Packages (${categories.all})`;
+        }
+
+        function bookPackage(packageId) {
+            if (!isAuthenticated()) {
+                // Store package ID for redirect
+                sessionStorage.setItem('redirectPackageId', packageId);
+                window.location.href = `/client/pages/login.html?redirect=packages&package=${packageId}`;
+                return;
+            }
+            
+            // Navigate to booking page with package details
+            window.location.href = `/client/pages/booking.html?packageId=${packageId}&type=package`;
+        }
+
+        // Currency formatter
+        function formatCurrency(amount) {
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+    </script>
+</body>
+</html>

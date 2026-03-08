@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - TravelGo</title>
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .confirmation-container {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+        
+        .success-animation {
+            margin-bottom: 32px;
+        }
+        
+        .success-checkmark {
+            width: 80px;
+            height: 80px;
+            background: #10b981;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            animation: scaleIn 0.5s ease;
+        }
+        
+        .success-checkmark i {
+            font-size: 40px;
+            color: white;
+        }
+        
+        @keyframes scaleIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
+        }
+        
+        .booking-status {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+        
+        .booking-message {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+        }
+        
+        .booking-reference {
+            background: var(--light-gray);
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+        }
+        
+        .reference-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        
+        .reference-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 4px;
+        }
+        
+        .booking-details {
+            text-align: left;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .action-btn {
+            padding: 14px 28px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .email-sent {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 24px;
+            color: var(--gray);
+            padding: 16px;
+            background: #e6f3ff;
+            border-radius: 8px;
+        }
+        
+        .email-sent i {
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">
+                    <i class="fas fa-plane"></i>
+                    <span>TravelGo</span>
+                </a>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="/pages/home.html">Home</a></li>
+                    <li><a href="/pages/flights.html">Flights</a></li>
+                    <li><a href="/pages/hotels.html">Hotels</a></li>
+                    <li><a href="/pages/packages.html">Packages</a></li>
+                </ul>
+                
+                <div class="nav-buttons" id="authButtons">
+                    <a href="/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/pages/login.html?signup=true" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <div class="nav-profile" id="profileMenu" style="display: none;">
+                    <div class="profile-dropdown">
+                        <button class="profile-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="/pages/my-bookings.html"><i class="fas fa-ticket"></i> My Bookings</a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Confirmation Content -->
+    <div class="container">
+        <div class="confirmation-container">
+            <div class="success-animation">
+                <div class="success-checkmark">
+                    <i class="fas fa-check"></i>
+                </div>
+                <h1 class="booking-status">Booking Confirmed!</h1>
+                <p class="booking-message">Your travel plans are all set. Get ready for an amazing journey!</p>
+            </div>
+            
+            <div class="booking-reference">
+                <div class="reference-label">Booking Reference</div>
+                <div class="reference-number" id="bookingReference">TKG7H9K2</div>
+            </div>
+            
+            <div class="booking-details" id="bookingDetails">
+                <!-- Booking details will be populated here -->
+            </div>
+            
+            <div class="email-sent">
+                <i class="fas fa-envelope"></i>
+                <span>Confirmation email sent to your registered email address</span>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="/pages/my-bookings.html" class="btn btn-primary action-btn">
+                    <i class="fas fa-ticket"></i> View My Bookings
+                </a>
+                <a href="/pages/home.html" class="btn btn-outline action-btn">
+                    <i class="fas fa-home"></i> Back to Home
+                </a>
+            </div>
+            
+            <div style="margin-top: 32px;">
+                <button class="btn btn-outline" onclick="downloadTicket()">
+                    <i class="fas fa-download"></i> Download E-Ticket
+                </button>
+                <button class="btn btn-outline" onclick="printTicket()" style="margin-left: 12px;">
+                    <i class="fas fa-print"></i> Print
+                </button>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 20px; background: var(--light-gray); border-radius: 12px;">
+                <h4 style="margin-bottom: 12px;">Need help?</h4>
+                <p style="color: var(--gray);">Contact our 24/7 customer support at <strong>1800-123-4567</strong> or email <strong>support@travelgo.com</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> TravelGo</h3>
+                    <p>Your trusted travel partner for flights, hotels, and holiday packages.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/pages/flights.html">Flights</a></li>
+                        <li><a href="/pages/hotels.html">Hotels</a></li>
+                        <li><a href="/pages/packages.html">Packages</a></li>
+                        <li><a href="/pages/my-bookings.html">My Bookings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@travelgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TravelGo. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-razorpay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="/clientjs/utils.js"></script>
+    <script src="/client/js/api.js"></script>
+    <script src="/client/js/auth.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get booking ID from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookingId = urlParams.get('booking');
+            
+            if (bookingId) {
+                loadBookingConfirmation(bookingId);
+            } else {
+                // Mock data for demo
+                displayMockConfirmation();
+            }
+            
+            // Check auth status
+            checkAuthStatus();
+        });
+        
+        async function loadBookingConfirmation(bookingId) {
+            try {
+                const response = await bookingsAPI.getDetails(bookingId);
+                if (response.success) {
+                    displayBookingDetails(response.booking);
+                }
+            } catch (error) {
+                console.error('Error loading booking:', error);
+                displayMockConfirmation();
+            }
+        }
+        
+        function displayBookingDetails(booking) {
+            document.getElementById('bookingReference').textContent = booking.bookingReference || 'TKG7H9K2';
+            
+            const detailsContainer = document.getElementById('bookingDetails');
+            
+            if (booking.type === 'flight') {
+                detailsContainer.innerHTML = `
+                    <h3 style="margin-bottom: 16px;">Flight Details</h3>
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Airline</span>
+                            <span class="detail-value">${booking.flightDetails?.airline || 'IndiGo'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Flight Number</span>
+                            <span class="detail-value">${booking.flightDetails?.flightNumber || '6E-213'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">From</span>
+                            <span class="detail-value">${booking.flightDetails?.from?.city || 'Delhi'} (${booking.flightDetails?.from?.code || 'DEL'})</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">To</span>
+                            <span class="detail-value">${booking.flightDetails?.to?.city || 'Mumbai'} (${booking.flightDetails?.to?.code || 'BOM'})</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Departure</span>
+                            <span class="detail-value">${formatDate(booking.travelDate)} at ${booking.flightDetails?.from?.time || '08:00'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Passengers</span>
+                            <span class="detail-value">${booking.passengers?.length || 1} Passenger(s)</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Class</span>
+                            <span class="detail-value">${booking.class || 'Economy'}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Total Amount</span>
+                            <span class="detail-value">${formatCurrency(booking.totalPrice || 4500)}</span>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        function displayMockConfirmation() {
+            const detailsContainer = document.getElementById('bookingDetails');
+            detailsContainer.innerHTML = `
+                <h3 style="margin-bottom: 16px;">Flight Details</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Airline</span>
+                        <span class="detail-value">IndiGo</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Flight Number</span>
+                        <span class="detail-value">6E-213</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">From</span>
+                        <span class="detail-value">Delhi (DEL)</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">To</span>
+                        <span class="detail-value">Mumbai (BOM)</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Departure</span>
+                        <span class="detail-value">${formatDate(new Date())} at 08:00</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Passengers</span>
+                        <span class="detail-value">1 Passenger</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Class</span>
+                        <span class="detail-value">Economy</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Total Amount</span>
+                        <span class="detail-value">₹4,500</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function downloadTicket() {
+            alert('E-Ticket download started!');
+            // Implement PDF generation logic
+        }
+        
+        function printTicket() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

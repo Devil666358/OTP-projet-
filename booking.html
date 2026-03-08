@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Booking - TravelGo</title>
+    
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 30px;
+            padding: 40px 0;
+        }
+        
+        .booking-section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .section-title i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .passenger-card {
+            background: var(--light-gray);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .passenger-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        
+        .contact-details {
+            background: #e6f3ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .booking-summary {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 100px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: var(--gray);
+        }
+        
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--light-gray);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+        
+        .fare-breakdown {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .seat-selection {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 8px;
+            margin-top: 16px;
+        }
+        
+        .seat {
+            aspect-ratio: 1;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        
+        .seat.available:hover {
+            border-color: var(--primary-color);
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        .seat.selected {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .seat.booked {
+            background: var(--light-gray);
+            color: var(--gray);
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+        
+        .add-passenger-btn {
+            width: 100%;
+            padding: 12px;
+            border: 2px dashed var(--primary-color);
+            background: white;
+            color: var(--primary-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 16px;
+        }
+        
+        .add-passenger-btn:hover {
+            background: rgba(37, 99, 235, 0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">
+                    <i class="fas fa-plane"></i>
+                    <span>TravelGo</span>
+                </a>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="/pages/home.html">Home</a></li>
+                    <li><a href="/pages/flights.html">Flights</a></li>
+                    <li><a href="/pages/hotels.html">Hotels</a></li>
+                    <li><a href="/pages/packages.html">Packages</a></li>
+                </ul>
+                
+                <div class="nav-buttons" id="authButtons">
+                    <a href="/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/pages/login.html?signup=true" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <div class="nav-profile" id="profileMenu" style="display: none;">
+                    <div class="profile-dropdown">
+                        <button class="profile-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="/pages/my-bookings.html"><i class="fas fa-ticket"></i> My Bookings</a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="booking-container">
+            <!-- Left Column - Booking Form -->
+            <div>
+                <!-- Flight Details -->
+                <div class="booking-section">
+                    <div class="section-title">
+                        <i class="fas fa-plane"></i>
+                        <h2>Flight Details</h2>
+                    </div>
+                    
+                    <div id="flightDetails">
+                        <!-- Flight details will be populated here -->
+                    </div>
+                </div>
+                
+                <!-- Passenger Details -->
+                <div class="booking-section">
+                    <div class="section-title">
+                        <i class="fas fa-users"></i>
+                        <h2>Passenger Details</h2>
+                    </div>
+                    
+                    <div id="passengerForms">
+                        <!-- Passenger forms will be populated here -->
+                    </div>
+                    
+                    <button class="add-passenger-btn" onclick="addPassenger()">
+                        <i class="fas fa-plus"></i> Add Another Passenger
+                    </button>
+                </div>
+                
+                <!-- Seat Selection -->
+                <div class="booking-section">
+                    <div class="section-title">
+                        <i class="fas fa-chair"></i>
+                        <h2>Select Seats</h2>
+                    </div>
+                    
+                    <div id="seatSelection">
+                        <!-- Seat map will be populated here -->
+                    </div>
+                </div>
+                
+                <!-- Contact Details -->
+                <div class="booking-section">
+                    <div class="section-title">
+                        <i class="fas fa-address-book"></i>
+                        <h2>Contact Information</h2>
+                    </div>
+                    
+                    <div class="contact-details">
+                        <p style="margin-bottom: 16px; color: var(--primary-color);">
+                            <i class="fas fa-info-circle"></i> 
+                            Booking confirmation will be sent to this email and phone
+                        </p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" id="contactEmail" placeholder="Enter your email" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" id="contactPhone" placeholder="Enter your phone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Emergency Contact</label>
+                                <input type="tel" id="emergencyPhone" placeholder="Emergency number">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column - Price Summary -->
+            <div>
+                <div class="booking-summary">
+                    <h3 style="margin-bottom: 20px;">Price Summary</h3>
+                    
+                    <div id="priceBreakdown">
+                        <!-- Price breakdown will be populated here -->
+                    </div>
+                    
+                    <div class="summary-total">
+                        <span>Total Amount</span>
+                        <span id="totalAmount">₹0</span>
+                    </div>
+                    
+                    <button class="btn btn-primary" id="proceedToPayment" style="width: 100%; margin-top: 24px;">
+                        <i class="fas fa-lock"></i> Proceed to Payment
+                    </button>
+                    
+                    <p style="text-align: center; margin-top: 16px; color: var(--gray); font-size: 0.9rem;">
+                        <i class="fas fa-shield-alt"></i> Secure checkout powered by Razorpay
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> TravelGo</h3>
+                    <p>Your trusted travel partner for flights, hotels, and holiday packages.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/pages/flights.html">Flights</a></li>
+                        <li><a href="/pages/hotels.html">Hotels</a></li>
+                        <li><a href="/pages/packages.html">Packages</a></li>
+                        <li><a href="/pages/my-bookings.html">My Bookings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@travelgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TravelGo. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-razorpay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="/client/js/utils.js"></script>
+    <script src="/client/js/api.js"></script>
+    <script src="/client/js/auth.js"></script>
+    <script src="/client/js/booking.js"></script>
+    <script src="/client/js/payment.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is authenticated
+            if (!isAuthenticated()) {
+                window.location.href = '/pages/login.html?redirect=booking';
+                return;
+            }
+            
+            // Get booking details from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const flightId = urlParams.get('flightId');
+            const travelClass = urlParams.get('class') || 'economy';
+            const passengers = parseInt(urlParams.get('passengers')) || 1;
+            
+            // Load booking details
+            loadBookingDetails(flightId, travelClass, passengers);
+            
+            // Check auth status
+            checkAuthStatus();
+        });
+    </script>
+</body>
+</html>

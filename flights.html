@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Flights - TravelGo</title>
+    
+    <!-- CSS - Paths Fixed -->
+    <link rel="stylesheet" href="/client/css/style.css">
+    <link rel="stylesheet" href="/client/css/components.css">
+    <link rel="stylesheet" href="/client/css/responsive.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Hero Background for Flights Page */
+        .flights-hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.pexels.com/photos/62623/aircraft-wing-flying-sunset-62623.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 0;
+            margin-bottom: 40px;
+            color: white;
+            text-align: center;
+            border-radius: 0 0 50px 50px;
+        }
+        
+        .flights-hero h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+        
+        .flights-hero p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Airline Logos */
+        .airline-logo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            box-shadow: var(--shadow);
+        }
+        
+        .airline-logo.indigo { background: linear-gradient(135deg, #0a3b5c, #0e4d6b); }
+        .airline-logo.spicejet { background: linear-gradient(135deg, #ff6b35, #ff8c5a); }
+        .airline-logo.airindia { background: linear-gradient(135deg, #c0392b, #e74c3c); }
+        .airline-logo.vistara { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+        .airline-logo.gofirst { background: linear-gradient(135deg, #2980b9, #3498db); }
+        
+        /* Flight Card Enhancements */
+        .flight-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flight-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .flight-card:hover::before {
+            opacity: 1;
+        }
+        
+        .flight-baggage {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: var(--light-gray);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+        
+        .flight-baggage i {
+            color: var(--primary-color);
+        }
+        
+        /* Price Badge */
+        .price-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary-color);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+        
+        /* Filter Sidebar Enhancements */
+        .filters-sidebar {
+            position: sticky;
+            top: 100px;
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+        
+        .filters-sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .filters-sidebar::-webkit-scrollbar-track {
+            background: var(--light-gray);
+            border-radius: 10px;
+        }
+        
+        .filters-sidebar::-webkit-scrollbar-thumb {
+            background: var(--gray);
+            border-radius: 10px;
+        }
+        
+        .filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .filter-header h3 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-header i {
+            color: var(--primary-color);
+        }
+        
+        .reset-filters {
+            color: var(--gray);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .reset-filters:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Flight Summary Enhancements */
+        .flight-summary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 24px 32px;
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .summary-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .summary-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            backdrop-filter: blur(10px);
+        }
+        
+        .summary-item small {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .summary-item h4 {
+            color: white;
+            margin: 4px 0 0;
+            font-size: 1.2rem;
+        }
+        
+        .flight-summary .btn-outline {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .flight-summary .btn-outline:hover {
+            background: white;
+            color: var(--primary-color);
+        }
+        
+        /* Sort Bar */
+        .sort-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding: 16px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .results-count {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+        }
+        
+        .results-count i {
+            color: var(--primary-color);
+        }
+        
+        .sort-select {
+            padding: 10px 24px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: var(--dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .sort-select:hover {
+            border-color: var(--primary-color);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .flights-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .filters-sidebar {
+                position: static;
+                max-height: none;
+            }
+            
+            .flight-summary {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .flight-summary .btn-outline {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .flights-hero {
+                padding: 40px 20px;
+            }
+            
+            .flights-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .summary-item {
+                width: 100%;
+            }
+            
+            .sort-bar {
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            .sort-select {
+                width: 100%;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .flight-card {
+            animation: fadeInUp 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation - Paths Fixed -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <a href="/">
+                    <i class="fas fa-plane"></i>
+                    <span>TravelGo</span>
+                </a>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-links">
+                    <li><a href="/client/pages/home.html">Home</a></li>
+                    <li><a href="/client/pages/flights.html" class="active">Flights</a></li>
+                    <li><a href="/client/pages/hotels.html">Hotels</a></li>
+                    <li><a href="/client/pages/packages.html">Packages</a></li>
+                </ul>
+                
+                <div class="nav-buttons" id="authButtons">
+                    <a href="/client/pages/login.html" class="btn btn-outline">Login</a>
+                    <a href="/client/pages/login.html?signup=true" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <div class="nav-profile" id="profileMenu" style="display: none;">
+                    <div class="profile-dropdown">
+                        <button class="profile-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userName">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="/client/pages/profile.html"><i class="fas fa-user"></i> Profile</a>
+                            <a href="/client/pages/my-bookings.html"><i class="fas fa-ticket"></i> My Bookings</a>
+                            <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Background Image -->
+    <section class="flights-hero">
+        <div class="container">
+            <h1>Find Your Perfect Flight</h1>
+            <p>Compare prices from 100+ airlines and book at the best price</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Search Summary - Now with Gradient -->
+        <div class="flight-summary" id="searchSummary">
+            <div class="summary-item">
+                <div class="summary-icon">
+                    <i class="fas fa-plane-departure"></i>
+                </div>
+                <div>
+                    <small>From</small>
+                    <h4 id="summaryFrom">DEL</h4>
+                </div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-icon">
+                    <i class="fas fa-plane-arrival"></i>
+                </div>
+                <div>
+                    <small>To</small>
+                    <h4 id="summaryTo">BOM</h4>
+                </div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-icon">
+                    <i class="fas fa-calendar"></i>
+                </div>
+                <div>
+                    <small>Departure</small>
+                    <h4 id="summaryDate">15 Mar 2024</h4>
+                </div>
+            </div>
+            <div class="summary-item">
+                <div class="summary-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div>
+                    <small>Passengers</small>
+                    <h4 id="summaryPassengers">1</h4>
+                </div>
+            </div>
+            <a href="/client/pages/home.html" class="btn btn-outline">
+                <i class="fas fa-pencil-alt"></i> Modify Search
+            </a>
+        </div>
+        
+        <div class="flights-container">
+            <!-- Filters Sidebar - Enhanced -->
+            <div class="filters-sidebar">
+                <div class="filter-header">
+                    <h3>
+                        <i class="fas fa-sliders-h"></i>
+                        Filters
+                    </h3>
+                    <span class="reset-filters" id="clearFilters">
+                        <i class="fas fa-redo-alt"></i> Reset All
+                    </span>
+                </div>
+                
+                <div class="filter-section">
+                    <h3>Price Range</h3>
+                    <div class="price-range">
+                        <input type="range" class="price-slider" id="priceSlider" min="0" max="20000" step="500" value="10000">
+                        <div class="price-values">
+                            <span>₹0</span>
+                            <span id="selectedPrice">₹10,000+</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filter-section">
+                    <h3><i class="fas fa-building"></i> Airlines</h3>
+                    <label class="filter-option">
+                        <input type="checkbox" value="IndiGo" class="airline-filter">
+                        <span>IndiGo</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="SpiceJet" class="airline-filter">
+                        <span>SpiceJet</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="Air India" class="airline-filter">
+                        <span>Air India</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="Vistara" class="airline-filter">
+                        <span>Vistara</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="GoFirst" class="airline-filter">
+                        <span>GoFirst</span>
+                    </label>
+                </div>
+                
+                <div class="filter-section">
+                    <h3><i class="fas fa-clock"></i> Departure Time</h3>
+                    <label class="filter-option">
+                        <input type="checkbox" value="morning" class="time-filter">
+                        <span>Morning (6AM - 12PM)</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="afternoon" class="time-filter">
+                        <span>Afternoon (12PM - 6PM)</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="evening" class="time-filter">
+                        <span>Evening (6PM - 12AM)</span>
+                    </label>
+                </div>
+                
+                <div class="filter-section">
+                    <h3><i class="fas fa-plane"></i> Stops</h3>
+                    <label class="filter-option">
+                        <input type="checkbox" value="0" class="stops-filter">
+                        <span>Non-stop</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="1" class="stops-filter">
+                        <span>1 Stop</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="2" class="stops-filter">
+                        <span>2+ Stops</span>
+                    </label>
+                </div>
+                
+                <div class="filter-section">
+                    <h3><i class="fas fa-chair"></i> Class</h3>
+                    <label class="filter-option">
+                        <input type="checkbox" value="economy" class="class-filter">
+                        <span>Economy</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="business" class="class-filter">
+                        <span>Business</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="firstClass" class="class-filter">
+                        <span>First Class</span>
+                    </label>
+                </div>
+                
+                <div class="filter-section">
+                    <h3><i class="fas fa-suitcase"></i> Baggage</h3>
+                    <label class="filter-option">
+                        <input type="checkbox" value="15kg" class="baggage-filter">
+                        <span>15kg Check-in</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="20kg" class="baggage-filter">
+                        <span>20kg Check-in</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="checkbox" value="25kg" class="baggage-filter">
+                        <span>25kg Check-in</span>
+                    </label>
+                </div>
+                
+                <button class="btn btn-primary" id="applyFilters" style="width: 100%;">
+                    <i class="fas fa-check"></i> Apply Filters
+                </button>
+            </div>
+            
+            <!-- Flights List -->
+            <div>
+                <!-- Sort Bar -->
+                <div class="sort-bar">
+                    <div class="results-count" id="resultsCount">
+                        <i class="fas fa-plane"></i>
+                        <span>Loading flights...</span>
+                    </div>
+                    <select class="sort-select" id="sortFlights">
+                        <option value="relevance">Sort by: Relevance</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="duration">Duration</option>
+                        <option value="departure">Departure Time</option>
+                    </select>
+                </div>
+                
+                <!-- Flights List Container -->
+                <div class="flights-list" id="flightsList">
+                    <div class="loader-container" id="loader" style="display: none;">
+                        <div class="loader"></div>
+                        <p>Searching for the best flights...</p>
+                    </div>
+                    <!-- Flights will be populated here with airline logos -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer - Paths Fixed -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-plane"></i> TravelGo</h3>
+                    <p>Your trusted travel partner for flights, hotels, and holiday packages.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/client/pages/flights.html">Flights</a></li>
+                        <li><a href="/client/pages/hotels.html">Hotels</a></li>
+                        <li><a href="/client/pages/packages.html">Packages</a></li>
+                        <li><a href="/client/pages/my-bookings.html">My Bookings</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 1800-123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@travelgo.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 TravelGo. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-razorpay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts - Paths Fixed -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="/client/js/utils.js"></script>
+    <script src="/client/js/api.js"></script>
+    <script src="/client/js/auth.js"></script>
+    <script src="/client/js/flights.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get search params from URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const from = urlParams.get('from') || 'DEL';
+            const to = urlParams.get('to') || 'BOM';
+            const date = urlParams.get('date') || new Date().toISOString().split('T')[0];
+            const passengers = urlParams.get('passengers') || '1 Passenger';
+            const travelClass = urlParams.get('class') || 'economy';
+            
+            // Update summary
+            document.getElementById('summaryFrom').textContent = from;
+            document.getElementById('summaryTo').textContent = to;
+            document.getElementById('summaryDate').textContent = formatDate(date, 'DD MMM YYYY');
+            document.getElementById('summaryPassengers').textContent = passengers.split(' ')[0];
+            
+            // Update results count
+            const resultsCount = document.querySelector('.results-count span');
+            if (resultsCount) {
+                resultsCount.textContent = 'Searching for flights...';
+            }
+            
+            // Search flights
+            searchFlights({ from, to, date, passengers, class: travelClass });
+            
+            // Check auth status
+            checkAuthStatus();
+            
+            // Initialize price slider
+            const priceSlider = document.getElementById('priceSlider');
+            if (priceSlider) {
+                priceSlider.addEventListener('input', function() {
+                    document.getElementById('selectedPrice').textContent = 
+                        '₹' + parseInt(this.value).toLocaleString('en-IN') + '+';
+                });
+            }
+            
+            // Clear filters button
+            const clearBtn = document.getElementById('clearFilters');
+            if (clearBtn) {
+                clearBtn.addEventListener('click', function() {
+                    document.querySelectorAll('.filter-option input').forEach(cb => {
+                        cb.checked = false;
+                    });
+                    if (priceSlider) {
+                        priceSlider.value = 20000;
+                        document.getElementById('selectedPrice').textContent = '₹20,000+';
+                    }
+                    // Re-apply filters with cleared state
+                    if (typeof filterFlights === 'function') {
+                        filterFlights();
+                    }
+                });
+            }
+            
+            // Apply filters button
+            const applyBtn = document.getElementById('applyFilters');
+            if (applyBtn) {
+                applyBtn.addEventListener('click', function() {
+                    if (typeof filterFlights === 'function') {
+                        filterFlights();
+                    }
+                });
+            }
+        });
+
+        // Format date function
+        function formatDate(dateString, format) {
+            const date = new Date(dateString);
+            const options = { 
+                'DD MMM YYYY': { day: '2-digit', month: 'short', year: 'numeric' }
+            };
+            return date.toLocaleDateString('en-IN', options[format] || options['DD MMM YYYY']);
+        }
+    </script>
+</body>
+</html>
